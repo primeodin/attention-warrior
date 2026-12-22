@@ -1,6 +1,28 @@
 #!/usr/bin/env python3
+import argparse
 import json
+import math
+
 from attention_warrior.core import *
+
+
+def print_attention(*, table=False):
+    head = AttentionHead(3)
+    query = [1, 0, 1]
+    keys = [[1, 0, 0], [0, 1, 0], [1, 0, 1]]
+    values = [[1, 0], [0, 1], [1, 1]]
+    result = head.attend(query, keys, values)
+    if not table:
+        print(result)
+        return
+
+    output, weights = result
+    print("key    score    weight")
+    for index, (key, weight) in enumerate(zip(keys, weights)):
+        score = dot(query, key) / math.sqrt(head.dim)
+        print(f"{index:>3}  {score:>7.3f}  {weight:>8.6f}")
+    print("out  [" + ", ".join(f"{value:.6f}" for value in output) + "]")
+
 
 def main():
     print(PROJECT + " :: " + DOMAIN)
@@ -23,9 +45,17 @@ def main():
     elif DOMAIN == "rl":
         q,trace=q_learn(episodes=8); print(trace.render(4))
     elif DOMAIN == "attention":
-        head=AttentionHead(3); print(head.attend([1,0,1], [[1,0,0],[0,1,0],[1,0,1]], [[1,0],[0,1],[1,1]]))
+        print_attention()
     elif DOMAIN == "resilience":
         cb=CircuitBreaker(); [cb.record(False) for _ in range(3)]; print(cb.status())
     else:
         print(simulate(12).render(4))
-if __name__ == "__main__": main()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Run the Attention Warrior demo.")
+    parser.add_argument("--attend", action="store_true", help="Show only the attention scores, weights and output.")
+    if parser.parse_args().attend:
+        print_attention(table=True)
+    else:
+        main()
