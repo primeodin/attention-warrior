@@ -67,9 +67,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the local loop. Scoped tickets live i
 
 **Open (good first issue):**
 - [#5](https://github.com/primeodin/attention-warrior/issues/5) — pytest fixture for `AttentionHead.attend` (weights sum ~1)
-- [#7](https://github.com/primeodin/attention-warrior/issues/7) — `--attend` CLI demo (readable Q/K/V weights table)
 
 **Shipped:**
+- `python3 main.py --attend` — show each key's scaled score and weight, then the blended output (was [#7](https://github.com/primeodin/attention-warrior/issues/7)).
 - [`docs/why-values.md`](docs/why-values.md) — keys find; values deliver (lookup ≠ payload)
 - [`docs/softmax-stability.md`](docs/softmax-stability.md) (was #6) — why subtract max before exp
 - [`examples/scale-factor-walkthrough.md`](examples/scale-factor-walkthrough.md) (was #4)
